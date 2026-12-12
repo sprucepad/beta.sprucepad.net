@@ -1,9 +1,9 @@
 ---
 import type { HTMLTag, Polymorphic } from "astro/types";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cva, type VariantProps } from "@/lib/utils";
 
-const inputVariants = cva("w-full focus:outline-2", {
+const inputVariants = cva({
+  base: "w-full focus:outline-2",
   variants: {
     variant: {
       standard: "border border-border outline-accent",
@@ -31,6 +31,6 @@ const {
 } = Astro.props;
 ---
 
-<Tag class={cn(inputVariants({ variant, size }), className)} {...rest}>
+<Tag class={inputVariants({ variant, size, className })} {...rest}>
   <slot />
 </Tag>

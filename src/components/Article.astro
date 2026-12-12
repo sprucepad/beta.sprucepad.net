@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "cn";
+import { cx } from "@/lib/utils";
 
 type Props = HTMLAttributes<"article">;
 
@@ -8,7 +8,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 <article
-  class={cn(
+  class={cx(
     "mx-auto prose dark:prose-invert prose-headings:font-pixel",
     className,
   )}

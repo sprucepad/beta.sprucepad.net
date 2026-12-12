@@ -1,5 +1,5 @@
 ---
-import { cn } from "cn";
+import { cx } from "@/lib/utils";
 import type { HTMLAttributes } from "astro/types";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getLocale } from "@/paraglide/runtime";
@@ -11,7 +11,7 @@ const { rel, target, href, ...rest } = Astro.props;
 const aTarget =
   target ?? (href?.toString().startsWith("https://") ? "_blank" : undefined);
 const aRel =
-  !aTarget && aTarget !== "_self" ? cn("noreferrer noopener", rel) : rel;
+  !aTarget && aTarget !== "_self" ? cx("noreferrer noopener", rel) : rel;
 const aHref =
   !aTarget || aTarget === "_self"
     ? getRelativeLocaleUrl(

@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Layout from "./Layout.astro";
-import { cn } from "cn";
+import { cx } from "@/lib/utils";
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import { m } from "@/paraglide/messages";
@@ -29,7 +29,7 @@ const locale = Astro.currentLocale!;
   desc={post.data.desc}
   cover={post.data.cover}
   {theme}
-  class={cn("relative flex flex-col md:flex-row", className)}
+  class={cx("relative flex flex-col md:flex-row", className)}
 >
   <div class="flex-1">
     <Article {...rest}>

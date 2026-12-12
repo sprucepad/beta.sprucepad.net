@@ -16,7 +16,7 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
   globalIgnores([
-    ".wrangler/**/*",
+    ".cloudflare/**/*",
     "worker-configuration.d.ts",
     ".astro/**/*",
     "dist/**/*",
