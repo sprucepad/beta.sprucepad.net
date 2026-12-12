@@ -119,14 +119,14 @@
   <label class="relative flex gap-2">
     <SearchIcon class="absolute top-1/2 left-2 -translate-y-1/2 transform" />
     <input
-      class="w-full rounded-lg border border-border p-2 pl-10 outline-accent focus:outline-2"
+      class="w-full border border-border p-2 pl-10 outline-accent focus:outline-2"
       type="search"
       {placeholder}
       bind:value
     />
 
     <button
-      class="cursor-pointer rounded-full p-2 transition-colors data-open:bg-accent data-open:text-accent-foreground"
+      class="cursor-pointer p-2 transition-colors data-open:bg-accent data-open:text-accent-foreground"
       onclick={() => (isAdvancedFilterOpen = !isAdvancedFilterOpen)}
       aria-label="Toggle advanced filters"
       data-open={isAdvancedFilterOpen ? true : undefined}
@@ -136,7 +136,7 @@
   </label>
 
   <dialog
-    class="peer absolute top-12 right-0 left-auto z-50 rounded-lg border border-border bg-background text-foreground"
+    class="peer absolute top-12 right-0 left-auto z-50 border border-border bg-background text-foreground"
     open={isAdvancedFilterOpen}
   >
     <div class="flex flex-col p-2">
@@ -146,7 +146,7 @@
         {@const ascending = orderAscendRegex.test(value)}
 
         <button
-          class="group flex cursor-pointer items-center gap-2 rounded-full pl-2 transition-colors data-selected:bg-accent data-selected:text-accent-foreground"
+          class="group flex cursor-pointer items-center gap-2 pl-2 transition-colors data-selected:bg-accent data-selected:text-accent-foreground"
           data-selected={selected ? true : undefined}
           onclick={(e) => {
             if (!selected)
@@ -160,7 +160,7 @@
         >
           <span class="flex-1 text-start">{title}</span>
           <div
-            class="rounded-r-full bg-secondary p-1 text-secondary-foreground opacity-0 transition-opacity group-data-selected:opacity-100"
+            class="bg-secondary p-1 text-secondary-foreground opacity-0 transition-opacity group-data-selected:opacity-100"
             aria-label="Toggle order"
             data-toggle
           >

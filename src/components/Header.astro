@@ -57,12 +57,20 @@ const locale = getLocale();
   class="group/header fixed inset-0 isolate z-50 h-16 transform p-2 transition-transform before:absolute before:inset-0 before:-z-50 before:bg-background/75 before:backdrop-blur-lg data-hidden:-translate-y-full"
 >
   <nav class="flex items-center gap-4">
-    <button name="toggle" type="button" class="sm:hidden" aria-hidden="true">
+    <button
+      name="toggle"
+      type="button"
+      class="cursor-pointer sm:hidden"
+      aria-hidden="true"
+    >
       <MenuIcon class="block group-data-open/header:hidden" />
       <XIcon class="hidden group-data-open/header:block" />
     </button>
 
-    <Link href="/" class="flex items-center font-pixel text-2xl font-black">
+    <Link
+      href="/"
+      class="flex items-center gap-2 font-pixel text-2xl font-black"
+    >
       <Image
         src={pfp}
         width={48}
@@ -84,7 +92,7 @@ const locale = getLocale();
           <li>
             <Link
               href={item.href}
-              class="flex gap-1 rounded-lg p-2 hover:underline data-selected:bg-accent data-selected:text-accent-foreground"
+              class="flex gap-1 p-2 hover:underline data-selected:bg-accent data-selected:text-accent-foreground"
               transition:animate="fade"
               data-selected={
                 (item.href === "/"
@@ -104,7 +112,7 @@ const locale = getLocale();
         <Link href="https://buymeacoffee.com/sprucepad">
           <BMCIcon width={24} height={24} />
         </Link>
-        <span class="pointer-events-none absolute top-8 right-0 w-max rounded-lg bg-secondary p-2 text-sm text-secondary-foreground opacity-0 transition-opacity group-hover/social:opacity-100">
+        <span class="pointer-events-none absolute top-8 right-0 w-max bg-secondary p-2 text-sm text-secondary-foreground opacity-0 transition-opacity group-hover/social:opacity-100">
           Buy Me a Coffee!
         </span>
       </li>
@@ -120,7 +128,7 @@ const locale = getLocale();
               <Link href={social.href}>
                 <social.Icon width={24} height={24} />
               </Link>
-              <span class="pointer-events-none absolute -top-1/4 right-[calc(100%+0.25rem)] w-max rounded-lg bg-secondary p-2 text-sm text-secondary-foreground opacity-0 transition-opacity group-hover/social:opacity-100">
+              <span class="pointer-events-none absolute -top-1/4 right-[calc(100%+0.25rem)] w-max bg-secondary p-2 text-sm text-secondary-foreground opacity-0 transition-opacity group-hover/social:opacity-100">
                 {social.label}
               </span>
             </li>

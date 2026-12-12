@@ -10,7 +10,7 @@ const { headings, fixed } = Astro.props;
 ---
 
 <ul
-  class="headings p-4 data-fixed:sticky data-fixed:top-16 self-start md:hidden data-fixed:md:block data-fixed:hidden not-prose"
+  class="headings not-prose self-start p-4 data-fixed:sticky data-fixed:top-16 data-fixed:hidden md:hidden data-fixed:md:block"
   data-fixed={fixed}
 >
   {headings.map((heading) => (
@@ -20,7 +20,7 @@ const { headings, fixed } = Astro.props;
     >
       <a
         href={`#${heading.slug}`}
-        class="text-muted pl-2 border-l border-l-border data-selected:border-l-accent data-selected:border-l-3 data-selected:text-foreground transition-colors"
+        class="border-l border-l-border pl-2 text-muted transition-colors data-selected:border-l-3 data-selected:border-l-accent data-selected:text-foreground"
       >
         {heading.text}
       </a>

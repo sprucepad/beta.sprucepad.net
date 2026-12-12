@@ -111,7 +111,7 @@
       {@const string = `topic:${topic.id}`}
       {@const regex = new RegExp(`\\b${string}\\b`, "i")}
       <button
-        class="flex cursor-pointer items-center gap-1 rounded-full bg-accent p-1 px-2 text-sm text-accent-foreground transition-colors data-selected:bg-secondary data-selected:text-secondary-foreground"
+        class="flex cursor-pointer items-center gap-1 bg-accent p-1 px-2 text-sm text-accent-foreground transition-colors data-selected:bg-secondary data-selected:text-secondary-foreground"
         data-selected={regex.test(value) ? true : undefined}
         onclick={() => toggleTopic(string, regex)}
       >
@@ -130,7 +130,7 @@
             <img
               src={card.cover.src}
               alt=""
-              class="max-w-full rounded-lg"
+              class="max-w-full"
               style:view-transition-name={`card-image-${card.id}`}
             />
           {/if}
@@ -149,14 +149,13 @@
             class="mt-4 flex flex-wrap gap-2"
           >
             {#each card.topics as topic (topic.id)}
+              {@const string = `topic:${topic.id}`}
+              {@const regex = new RegExp(`\\b${string}\\b`, "i")}
               <li>
                 <button
-                  class="flex cursor-pointer items-center gap-1 rounded-lg bg-accent p-1 px-2 text-accent-foreground"
-                  onclick={() => {
-                    const string = `topic:${topic.id}`;
-                    const regex = new RegExp(`\\b${string}\\b`, "i");
-                    toggleTopic(string, regex);
-                  }}
+                  class="flex cursor-pointer items-center gap-1 bg-accent p-1 px-2 text-accent-foreground transition-colors data-selected:bg-secondary data-selected:text-secondary-foreground"
+                  onclick={() => toggleTopic(string, regex)}
+                  data-selected={regex.test(value) ? true : undefined}
                 >
                   <!-- eslint-disable-next-line @typescript-eslint/no-explicit-any -- this might be a bug in Lucide, as the icon renders just fine -->
                   <Icon iconNode={topic.icon as any} />

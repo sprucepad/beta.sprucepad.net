@@ -25,8 +25,8 @@
   --foreground: #111111;
   --accent: #c9ade9;
   --accent-foreground: #111111;
-  --secondary: #487f58;
-  --secondary-foreground: #eeeeee;
+  --secondary: #51a653;
+  --secondary-foreground: #111111;
   --border: #cccccc;
   --muted: #777777;
 }
@@ -36,8 +36,8 @@
   --foreground: #eeeeee;
   --accent: #c9ade9;
   --accent-foreground: #111111;
-  --secondary: #487f58;
-  --secondary-foreground: #eeeeee;
+  --secondary: #51a653;
+  --secondary-foreground: #111111;
   --border: #333333;
   --muted: #777777;
 }

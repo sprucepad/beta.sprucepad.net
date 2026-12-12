@@ -29,7 +29,7 @@ const locale = Astro.currentLocale!;
   desc={post.data.desc}
   cover={post.data.cover}
   {theme}
-  class={cn("flex flex-col md:flex-row relative", className)}
+  class={cn("relative flex flex-col md:flex-row", className)}
 >
   <div class="flex-1">
     <Article {...rest}>
@@ -38,7 +38,7 @@ const locale = Astro.currentLocale!;
           <Image
             src={post.data.cover}
             alt=""
-            class="mb-4 rounded-lg"
+            class="mb-4"
             transition:name={`card-image-${postId}`}
           />
         )}
@@ -55,7 +55,7 @@ const locale = Astro.currentLocale!;
           class="mt-4 flex flex-wrap gap-2"
         >
           {topics.map((topic) => (
-            <li class="flex items-center gap-1 rounded-lg bg-accent p-1 px-2 text-accent-foreground">
+            <li class="flex items-center gap-1 bg-accent p-1 px-2 text-accent-foreground">
               <Icon
                 iconNode={
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- this might be a bug in Lucide, as the icon renders just fine
@@ -71,7 +71,7 @@ const locale = Astro.currentLocale!;
       <slot />
 
       <footer class="not-prose">
-        <ul class="list-disc flex gap-6 flex-wrap px-4">
+        <ul class="flex list-disc flex-wrap gap-6 px-4">
           <li>
             {m.license()}: {post.data.license}
           </li>

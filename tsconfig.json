@@ -4,9 +4,6 @@
     "paths": {
       "@/*": ["./src/*"],
       "@content/*": ["./content/*"],
-
-      // Lucide doesn't export its generic Icon component outside of root,
-      // which is really slow for Astro and Svelte. So I'm doing it here.
       "@re-exports/lucide-astro-icon": [
         "./node_modules/@lucide/astro/src/Icon.astro"
       ],
@@ -15,6 +12,11 @@
       ]
     }
   },
-  "include": [".astro/types.d.ts", "**/*", "./worker-configuration.d.ts"],
+  "include": [
+    ".astro/types.d.ts",
+    "**/*",
+    "./worker-configuration.d.ts",
+    "./.cloudflare/types/index.d.ts"
+  ],
   "exclude": ["dist"]
 }

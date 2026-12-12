@@ -21,7 +21,7 @@ const { postId } = Astro.params;
 const { Content, headings } = await render(post);
 ---
 
-<ArticleLayout {post} {postId} class="max-w-[calc(65ch+10rem)] mx-auto">
+<ArticleLayout {post} {postId} class="mx-auto max-w-[calc(65ch+10rem)]">
   <Headings {headings} />
   <Content />
 
